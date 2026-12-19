@@ -4,7 +4,7 @@ title: Delete your account · Travel Together
 
 # Delete your Travel Together account
 
-**Travel Together** by Steven Shidi Zhou · Last updated 23 October 2026
+**Travel Together** by Steven Shidi Zhou · Last updated 20 December 2026
 
 ## In the app
 
@@ -28,7 +28,7 @@ Your email address and sign-in identities, your sessions, your push tokens and n
 
 ## What stays
 
-What you shared stays with the people you shared it with, shown as from “Deleted account”: expenses, settlements, group chat messages, photos, notes, Bookings, and both sides of your direct messages. Removing them would change records other people rely on, such as what everyone owes. We keep them on the basis of legitimate interest. Direct message threads with a deleted account become read-only.
+What you shared stays with the people you shared it with, shown as from “Deleted account”: expenses, settlements, group chat messages, photos, notes, Bookings, Places, and both sides of your direct messages. Removing them would change records other people rely on, such as what everyone owes. We keep them on the basis of legitimate interest. Direct message threads with a deleted account become read-only.
 
 Feedback already copied to GitHub stays there. If you want specific content removed, such as a photo, a message or a GitHub feedback issue, email [privacy@traveltogether.now](mailto:privacy@traveltogether.now). Each request is handled by hand within 30 days.
 

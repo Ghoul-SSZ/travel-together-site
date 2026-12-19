@@ -4,7 +4,7 @@ title: Privacy policy · Travel Together
 
 # Privacy policy
 
-**Travel Together** · Last updated 12 October 2026
+**Travel Together** · Last updated 20 December 2026
 
 Travel Together is an app for planning a trip with other people, splitting what it costs, and chatting about it. This page says what the app collects, why, who else handles it, how long it’s kept, and what you can ask for. It applies to the Android and iOS apps.
 
@@ -22,7 +22,7 @@ The legal basis for each item is in brackets. “Contract” means it’s needed
 
 **Your account.** Your email address, the sign-in method you used (Google, or a one-time code sent to your email), and the display name you choose. If you sign in with Google, Google also passes your name, email and profile picture link, which are stored with your login; the app only uses the name, to suggest your display name. Your email is never shown to other people. Your display name is shown to people in your trips and to anyone you message. *(Contract)*
 
-**What you put in a trip.** Trips, their members, expenses and how they’re split, line items, settlements and payment confirmations, receipt photos, trip photos (with the date each was taken, read from the photo), notes and their attachments, Bookings (including confirmation numbers and ticket codes), and the group chat. Everyone in the trip can see all of it. *(Contract)*
+**What you put in a trip.** Trips, their members, expenses and how they’re split, line items, settlements and payment confirmations, receipt photos, trip photos (with the date each was taken, read from the photo), notes and their attachments, Bookings (including confirmation numbers and ticket codes), Places (a name, a map location, an address and a Category), and the group chat. Everyone in the trip can see all of it. *(Contract)*
 
 **Direct messages.** Messages and photos you send in a direct message. Only you and the other person can see them. *(Contract)*
 
@@ -32,23 +32,26 @@ The legal basis for each item is in brackets. “Contract” means it’s needed
 
 **Feedback you send.** If you use Send feedback, the app stores your message, its category, the trip you sent it from, the app version, build and update id, and your phone’s operating system, version and model. The message, your display name, your user id, the trip id and the same app and device details are also copied into an issue on the developer’s private GitHub repository, so the developer can track it. Your email is not included. *(Legitimate interest: fixing what you report)*
 
-**Crash reports.** When the app crashes, it sends a report to Sentry: the error, the phone model, operating system and the app’s state at the time. Reports carry no user id, no email, no screenshots and no screen recordings. *(Legitimate interest: finding and fixing crashes)*
+**Crash reports.** When the app crashes, it sends a report to Sentry: the error, the phone model, operating system and the app’s state at the time. When a map fails to load, it sends one note per session with the map’s server and the error, but not which part of the map was showing. Reports carry no user id, no email, no screenshots and no screen recordings. *(Legitimate interest: finding and fixing crashes)*
 
 **AI usage counts.** For each AI request, the app records which feature it was, how many tokens it used and what it cost, against your account. No content is kept in these records. They enforce daily limits. *(Contract)*
 
-**On your phone.** The app keeps some things in the phone’s own storage: a cache of your trips, the trip you last opened, Planner drafts, a pending invite, and your answer about AI (below). Signing out clears them. Preferences such as appearance stay on the phone.
+**On your phone.** The app keeps some things in the phone’s own storage: a cache of your trips, the trip you last opened, Planner drafts, a pending invite, the map areas you’ve viewed (up to 50 MB), and your answer about AI (below). Signing out clears them. Preferences such as appearance stay on the phone.
 
 The app has **no analytics, no advertising and no tracking across apps or websites.** It never asks for your location, contacts or microphone. It uses the camera only to photograph a receipt. Trip and message photos come from your photo library, and only the ones you pick.
 
 ## AI features (Claude, by Anthropic)
 
-Receipt scanning, Split Chat and the Planner use Claude, an AI model made by Anthropic. They send data to Anthropic **only after you allow it in the app.** The app asks the first time you use one of them, and you can change your answer any time in Settings → AI & privacy → *Send to Claude*. Your answer is kept on that phone and forgotten when you sign out, so you’re asked again next time. If you decline, the features stay visible but off. *(Consent)*
+Receipt scanning, Split Chat, the Planner and Asks use Claude, an AI model made by Anthropic. They send data to Anthropic **only after you allow it in the app.** The app asks the first time you use one of them, and you can change your answer any time in Settings → AI & privacy → *Send to Claude*. Your answer is kept on that phone and forgotten when you sign out, so you’re asked again next time. If you decline, the features stay visible but off. *(Consent)*
 
 What is sent, through Travel Together’s server:
 
 - **Receipt scanning:** the receipt photo.
 - **Split Chat:** your Split Chat messages, the receipt as the app read it, and the display names of the trip’s members, so Claude can tell who had what.
 - **Planner:** the text of your Brief and the files you attach to it (images, PDFs).
+- **Asks:** your Ask, the note it’s on, the trip’s dates and its Bookings.
+
+When an Ask or the Planner suggests a place, our server looks up that place’s name and area through Photon (see Maps and place search). Nothing you wrote goes with it.
 
 Split Chat sends other members’ display names on your consent alone. We rely on legitimate interest for that: the names are needed to split a shared bill, and nothing else about them is sent.
 
@@ -61,6 +64,14 @@ If an AI answer is wrong or inappropriate, use **Report** on the Split Chat repl
 ## Photos and files
 
 Photos and receipts are resized and re-encoded on your phone before upload. This removes their embedded metadata, including GPS location. PDFs and other attachments are uploaded exactly as you picked them, so any metadata inside them is kept.
+
+## Maps and place search
+
+The app’s maps are drawn from OpenStreetMap data. Whenever a map is on screen, including the small maps on a trip’s home screen and in a day’s note, your phone fetches it from OpenFreeMap. OpenFreeMap sees your IP address and which part of the world the map shows, as any server you download from would. It never sees your account, your trips or your places, because the app draws the pins itself. *(Legitimate interest: showing the map you’re looking at)*
+
+If OpenFreeMap stops working for a long time, we may move the maps to Geoapify. Your phone would then fetch them from Geoapify, which would see the same things.
+
+When you search for a place, Travel Together’s server sends the search text to Photon, an OpenStreetMap search service run by komoot, or to Geoapify if Photon doesn’t answer. A few searches start without typing. Adding a Booking to the map searches its name or place, and opening place search on a trip with no places looks up the trip’s name and destination. Photon and Geoapify see the search text and our server’s address, never your IP address or who you are. Our server doesn’t keep the text. Only the place you pick is saved, as part of the trip. *(Contract)*
 
 ## Notifications on the lock screen
 
@@ -80,8 +91,14 @@ These companies process data for Travel Together. Where they handle it outside t
 | Resend | Sends sign-in code emails | USA | DPF and SCCs |
 | Sentry | Crash reports | Germany (EU) | DPF and SCCs, for any access from outside the EU |
 | GitHub | Holds copies of feedback you send | USA | DPF and SCCs |
+| Geoapify (KEPTAGO LTD) | Place search when Photon doesn’t answer; maps, only if OpenFreeMap is down | Cyprus (EU) | Search stays in the EU. Maps pass through Cloudflare (DPF) |
 
 When the app downloads an update, Expo sees your IP address and phone platform, as any download server does.
+
+Two services that maps use aren’t on that list, because they don’t work under our instructions. They keep their own records.
+
+- **OpenFreeMap** (Hyperknot Software Kft., Hungary) serves the maps, through Cloudflare. Its access logs leave out IP addresses. Its error logs can hold your IP address and the map piece requested, and are deleted after 7 days, or up to 30 days during a security incident. See [OpenFreeMap’s privacy policy](https://openfreemap.org/privacy/).
+- **Photon** (komoot GmbH, Germany) answers place searches. It gets the search text from our server, never your IP address. komoot says it keeps request logs only as long as it needs them to run the service.
 
 Nothing is sold, and nothing is shared for advertising.
 
@@ -92,6 +109,7 @@ Nothing is sold, and nothing is shared for advertising.
 - **Uploaded files that nothing uses**, such as a photo you picked and then abandoned, are deleted after 24 hours. Unused note and Planner files are deleted after 30 days.
 - **Sign-in sessions** last until you sign out. Request logs are kept for up to a day.
 - **AI data at Anthropic:** see above, 30 days by default.
+- **Place search text** isn’t kept by our server. Geoapify keeps request details for up to 24 hours, or 2 months if it suspects abuse.
 
 ## Deleting your account
 
@@ -99,7 +117,7 @@ You can delete your account in the app, or by email. See [Delete your account](/
 
 **What is deleted:** your email address and sign-in identities, your sessions, your push tokens and notification settings, your AI usage records, your feedback records in the app, and any trip that nobody else has been a member of. Your display name is replaced with “Deleted account” everywhere. One more case: if a trip has an open request to delete it and you’re the last member who hasn’t approved, deleting your account completes the request and the trip is deleted for everyone.
 
-**What stays with the people you shared it with,** shown as from “Deleted account”: expenses, settlements, group chat messages, photos, notes, Bookings, and both sides of your direct messages. Removing them would change records other people rely on, such as what everyone owes. We keep them on the basis of legitimate interest. Direct message threads with a deleted account become read-only.
+**What stays with the people you shared it with,** shown as from “Deleted account”: expenses, settlements, group chat messages, photos, notes, Bookings, Places, and both sides of your direct messages. Removing them would change records other people rely on, such as what everyone owes. We keep them on the basis of legitimate interest. Direct message threads with a deleted account become read-only.
 
 Feedback already copied to GitHub stays there. If you want specific content removed, such as a photo, a message or a GitHub feedback issue, email [privacy@traveltogether.now](mailto:privacy@traveltogether.now). Each request is handled by hand within 30 days.
 
